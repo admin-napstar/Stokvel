@@ -1,0 +1,52 @@
+@model IReadOnlyList<LoanListItemDto>
+
+<div class="page-header">
+    <div>
+        <h1>Loans</h1>
+        <p>All loans, balances, return dates and payment approval status.</p>
+    </div>
+    <a class="button" asp-action="Create">Create Loan</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Borrower</th>
+            <th>Owner</th>
+            <th>Borrowed</th>
+            <th>Interest 30%</th>
+            <th>Total Payable</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Approvals</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var loan in Model)
+    {
+        <tr>
+            <td>@loan.BorrowerName</td>
+            <td>@loan.OwnerName</td>
+            <td>@loan.PrincipalAmount.ToString("C")</td>
+            <td>@loan.InterestAmount.ToString("C")</td>
+            <td><strong>@loan.TotalPayable.ToString("C")</strong></td>
+            <td>@loan.ReturnDate</td>
+            <td><span class="badge">@loan.Status</span></td>
+            <td>@loan.ApprovalSummary</td>
+            <td class="actions">
+                @if (loan.Status != LoanStatus.Paid)
+                {
+                    <a asp-action="Edit" asp-route-id="@loan.Id">Edit</a>
+                    <form asp-action="Delete" method="post"><input type="hidden" name="id" value="@loan.Id" /><button type="submit">Delete</button></form>
+                    <form asp-action="CapturePayment" method="post"><input type="hidden" name="id" value="@loan.Id" /><input name="notes" placeholder="Payment notes" /><button type="submit">Capture payment</button></form>
+                    @if (loan.Status == LoanStatus.PaymentPendingApproval)
+                    {
+                        <form asp-action="ApprovePayment" method="post"><input type="hidden" name="id" value="@loan.Id" /><button type="submit">Approve</button></form>
+                    }
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.db
+*.pdb
+*.log
+
+Migrations/*
+!Migrations/*.cs
+
+appsettings.Development.json

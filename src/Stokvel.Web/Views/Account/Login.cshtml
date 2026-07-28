@@ -1,0 +1,17 @@
+@model Stokvel.Web.Models.LoginViewModel
+
+<section class="card login-card">
+    <h1>Login</h1>
+    <form asp-action="Login" method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <label>Password</label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <button type="submit">Login</button>
+    </form>
+    <p class="hint">Seed users: owner1@stokvel.local / Pass123! and owner2@stokvel.local / Pass123!</p>
+</section>
