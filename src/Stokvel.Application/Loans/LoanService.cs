@@ -99,28 +99,47 @@ public class LoanService : ILoanService
 
     public async Task CapturePaymentAsync(Guid id, string? notes, CancellationToken ct = default)
     {
-        var loan = await _db.Loans.Include(x => x.PaymentApprovals).FirstOrDefaultAsync(x => x.Id == id, ct)
-            ?? throw new InvalidOperationException("Loan was not found.");
+        var loan = await _db.Loans
+            .Include(x => x.PaymentApprovals)
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
 
-        if (loan.Status == LoanStatus.Paid) return;
+        if (loan is null)
+            throw new InvalidOperationException("Loan was not found.");
+
+        if (loan.Status == LoanStatus.Paid)
+            return;
 
         var owners = await _ownerDirectory.GetAllOwnersAsync(ct);
-        if (owners.Count == 0) throw new InvalidOperationException("No owners exist. Add users to the Owner role first.");
+
+        if (owners.Count == 0)
+            throw new InvalidOperationException("No owners exist. Add users to the Owner role first.");
 
         loan.Status = LoanStatus.PaymentPendingApproval;
         loan.PaymentCapturedAtUtc = DateTime.UtcNow;
         loan.PaymentCapturedByOwnerId = _currentUser.UserId;
         loan.PaymentNotes = notes;
+        loan.UpdatedAtUtc = DateTime.UtcNow;
+        loan.UpdatedBy = _currentUser.UserName;
 
-        foreach (var owner in owners.Where(o => loan.PaymentApprovals.All(a => a.OwnerId != o.Id)))
+        foreach (var owner in owners)
         {
-            loan.PaymentApprovals.Add(new OwnerPaymentApproval
+            var approvalAlreadyExists = loan.PaymentApprovals
+                .Any(a => a.OwnerId == owner.Id);
+
+            if (!approvalAlreadyExists)
             {
-                LoanId = loan.Id,
-                OwnerId = owner.Id,
-                OwnerName = owner.Name,
-                CreatedBy = _currentUser.UserName
-            });
+                var approval = new OwnerPaymentApproval
+                {
+                    LoanId = loan.Id,
+                    OwnerId = owner.Id,
+                    OwnerName = owner.Name,
+                    Approved = false,
+                    CreatedBy = _currentUser.UserName,
+                    CreatedAtUtc = DateTime.UtcNow
+                };
+
+                _db.OwnerPaymentApprovals.Add(approval);
+            }
         }
 
         await _db.SaveChangesAsync(ct);
