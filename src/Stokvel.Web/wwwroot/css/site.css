@@ -1,18 +1,122 @@
-body { font-family: Arial, sans-serif; margin: 0; background: #f6f7fb; color: #1d2733; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #102a43; color: white; }
-.brand { color: white; font-weight: 700; text-decoration: none; }
-.container { padding: 24px; }
-.card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.07); max-width: 720px; }
-.login-card { max-width: 420px; margin: 48px auto; }
-label { display: block; margin-top: 14px; font-weight: 600; }
-input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
-button, .button { display: inline-block; padding: 9px 13px; background: #2563eb; color: white; border: 0; border-radius: 8px; text-decoration: none; cursor: pointer; }
-.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 8px 24px rgba(0,0,0,.05); }
-th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
-.badge { background: #e0f2fe; color: #075985; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
-.actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.actions form { display: inline-flex; gap: 6px; }
-.actions input { width: 150px; margin-top: 0; padding: 8px; }
-.text-danger { color: #b91c1c; }
-.hint { color: #667085; font-size: 13px; }
+body { 
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f6f7fb;
+    color: #1d2733;
+
+}
+.topbar { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background: #102a43;
+    color: white;
+
+}
+.brand { 
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+
+}
+.own_container { 
+    padding: 24px;
+    max-width: 100%;
+    margin-left: 2% !important;
+    margin-right: 2% !important;
+}
+.card { 
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.07);
+    max-width: 720px;
+
+}
+.login-card { 
+    max-width: 420px;
+    margin: 48px auto;
+
+}
+label { 
+    display: block;
+    margin-top: 14px;
+    font-weight: 600;
+
+}
+input { 
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+
+}
+button, .button { 
+    display: inline-block;
+    padding: 9px 13px;
+    background: #2563eb;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+
+}
+.page-header { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+
+}
+table { 
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 8px 24px rgba(0,0,0,.05);
+
+}
+th, td { 
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: top;
+
+}
+.badge { 
+    background: #e0f2fe;
+    color: #075985;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+
+}
+.actions { 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+}
+.actions form { 
+    display: inline-flex;
+    gap: 6px;
+
+}
+.actions input { 
+    width: 150px;
+    margin-top: 0;
+    padding: 8px;
+
+}
+.text-danger {
+    color: #b91c1c;
+
+}
+.hint { 
+    color: #667085;
+    font-size: 13px;
+
+}

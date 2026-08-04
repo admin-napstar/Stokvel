@@ -3,29 +3,21 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stokvel</title>
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link href="~/bootstrap/css/bootstrap.css" rel="stylesheet" />
+    <title>Money Empire Stokvel</title>
     <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/bootstrap/css/bootstrap.rtl.css" rel="stylesheet" />
-    <link href="~/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body>
 <header class="topbar">
-    <a asp-controller="Loans" asp-action="Index" class="brand">Stokvel Loans</a>
+    <a asp-controller="Loans" asp-action="Index" class="brand">Money Empire Stokvel</a>
     @if (User.Identity?.IsAuthenticated ?? false)
     {
         <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Logout</button></form>
     }
 </header>
-<main class="container">
+<main class="container-fluid  px-5 mt-3">
     @RenderBody()
 </main>
 </body>
-<script src="~/bootstrap/js/bootstrap.bundle.js"></script>
-<script src="~/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="~/bootstrap/js/bootstrap.esm.js"></script>
-<script src="~/bootstrap/js/bootstrap.esm.min.js"></script>
-<script src="~/bootstrap/js/bootstrap.js"></script>
 <script src="~/bootstrap/js/bootstrap.min.js"></script>
 </html>

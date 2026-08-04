@@ -1,14 +1,17 @@
 @model IReadOnlyList<LoanListItemDto>
 
+@{
+    var totalPayables = Model.Sum(x => x.TotalPayable);
+}
+
 <div class="page-header">
     <div>
-        <h1>Loans</h1>
-        <p>All loans, balances, return dates and payment approval status.</p>
+        <h1>All Credits</h1>
     </div>
     <a class="button" asp-action="Create">Create Loan</a>
 </div>
 
-<table>
+<table class="">
     <thead>
         <tr>
             <th>Creditor</th>
@@ -37,7 +40,8 @@
             <td class="actions">
                 @if (loan.Status != LoanStatus.Paid)
                 {
-                    <a asp-action="Edit" asp-route-id="@loan.Id">Edit</a>
+                    @* <button type="button" asp-action="Edit" asp-route-id="@loan.Id" class="btn btn-primary">Edit</button> *@
+                    <a asp-action="Edit" asp-route-id="@loan.Id" class="btn btn-primary">Edit</a>
                     <form asp-action="CapturePayment" method="post"><input type="hidden" name="id" value="@loan.Id" /><input name="notes" placeholder="Payment notes" /><button type="submit">Capture payment</button></form>
                     @if (loan.Status == LoanStatus.PaymentPendingApproval)
                     {
@@ -48,4 +52,15 @@
         </tr>
     }
     </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" style="text-align:right;">
+                <strong>Total Payables:</strong>
+            </td>
+            <td>
+                <strong>@totalPayables.ToString("C")</strong>
+            </td>
+            <td colspan="4"></td>
+        </tr>
+    </tfoot>
 </table>
