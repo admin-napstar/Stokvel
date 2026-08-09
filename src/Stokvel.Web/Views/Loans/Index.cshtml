@@ -8,7 +8,16 @@
     <div>
         <h1>All Credits</h1>
     </div>
-    <a class="button" asp-action="Create">Create Loan</a>
+
+    <div class="page-header-actions">
+        <a asp-action="Create" class="btn btn-primary">
+            Create Loan
+        </a>
+
+        <a asp-controller="Contributions" asp-action="Index" class="btn btn-dark">
+            Admin
+        </a>
+    </div>
 </div>
 
 <table class="">

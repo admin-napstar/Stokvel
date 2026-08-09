@@ -1,0 +1,257 @@
+﻿@using Stokvel.Application.Contributions
+@model List<ContributionDto>
+
+@{
+    var owners = ViewBag.Owners as List<OwnerContributionTotalDto>
+                 ?? new List<OwnerContributionTotalDto>();
+
+    int? selectedYear = ViewBag.SelectedYear;
+    int? selectedMonth = ViewBag.SelectedMonth;
+    Guid? selectedOwnerId = ViewBag.SelectedOwnerId;
+
+    decimal displayedTotal = ViewBag.DisplayedTotal ?? 0m;
+    decimal grandTotal = ViewBag.GrandTotal ?? 0m;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Contributions</h1>
+    </div>
+    <div class="page-header-actions">
+        <a class="btn btn-dark" asp-controller="Loans" asp-action="Index">Back</a>
+        <a asp-action="Create" class="btn btn-primary">
+            Add Contribution
+        </a>
+    </div>
+    
+</div>
+
+<!-- FILTERS -->
+<div class="card mb-3">
+    <div class="card-body">
+
+        <form asp-action="Index" method="get">
+
+            <div class="row g-3 align-items-end">
+
+                <!-- Year -->
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Year
+                    </label>
+
+                    <select name="year" class="form-select">
+
+                        <option value="">
+                            All Years
+                        </option>
+
+                        @for (int y = DateTime.Today.Year; y >= 2020; y--)
+                        {
+                            if (selectedYear == y)
+                            {
+                                <option value="@y" selected>
+                                    @y
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@y">
+                                    @y
+                                </option>
+                            }
+                        }
+
+                    </select>
+                </div>
+
+                <!-- Month -->
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Month
+                    </label>
+
+                    <select name="month" class="form-select">
+
+                        <option value="">
+                            All Months
+                        </option>
+
+                        @for (int m = 1; m <= 12; m++)
+                        {
+                            var monthName =
+                            System.Globalization.CultureInfo
+                            .CurrentCulture
+                            .DateTimeFormat
+                            .GetMonthName(m);
+
+                            if (selectedMonth == m)
+                            {
+                                <option value="@m" selected>
+                                    @monthName
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@m">
+                                    @monthName
+                                </option>
+                            }
+                        }
+
+                    </select>
+                </div>
+
+                <!-- Owner -->
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Owner
+                    </label>
+
+                    <select name="ownerId" class="form-select">
+
+                        <option value="">
+                            All Owners
+                        </option>
+
+                        @foreach (var owner in owners)
+                        {
+                            if (selectedOwnerId == owner.OwnerId)
+                            {
+                                <option value="@owner.OwnerId" selected>
+                                    @owner.OwnerName
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@owner.OwnerId">
+                                    @owner.OwnerName
+                                </option>
+                            }
+                        }
+
+                    </select>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Filter
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Clear
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="row mb-3">
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <small class="text-muted">
+                    Displayed Contributions
+                </small>
+
+                <h4 class="mb-0">
+                    @displayedTotal.ToString("C")
+                </h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <small class="text-muted">
+                    Total Stokvel Funds
+                </small>
+
+                <h4 class="mb-0">
+                    @grandTotal.ToString("C")
+                </h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- CONTRIBUTIONS TABLE -->
+<table>
+
+    <thead>
+        <tr>
+            <th>Owner</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model.Any())
+        {
+            foreach (var contribution in Model)
+            {
+                <tr>
+
+                    <td>
+                        @contribution.OwnerName
+                    </td>
+
+                    <td>
+                        <strong>
+                            @contribution.ContributionAmount.ToString("C")
+                        </strong>
+                    </td>
+
+                    <td>
+                        @contribution.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy")
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3"
+                    style="text-align:center;">
+                    No contributions found.
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+    <tfoot>
+        <tr>
+            <td style="text-align:right;">
+                <strong>
+                    Total:
+                </strong>
+            </td>
+
+            <td>
+                <strong>
+                    @displayedTotal.ToString("C")
+                </strong>
+            </td>
+
+            <td></td>
+        </tr>
+    </tfoot>
+
+</table>

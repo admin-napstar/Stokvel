@@ -13,6 +13,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>, IApplica
     public DbSet<Borrower> Borrowers => Set<Borrower>();
     public DbSet<Loan> Loans => Set<Loan>();
     public DbSet<OwnerPaymentApproval> OwnerPaymentApprovals => Set<OwnerPaymentApproval>();
+    public DbSet<Contribution> Contributions => Set<Contribution>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

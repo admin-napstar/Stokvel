@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Stokvel.Application.Abstractions;
+using Stokvel.Application.Contributions;
 using Stokvel.Application.Loans;
 using Stokvel.Infrastructure;
 using Stokvel.Infrastructure.Identity;
@@ -13,6 +14,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<IContributionService, ContributionService>();
 builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();

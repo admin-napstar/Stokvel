@@ -120,3 +120,14 @@ th, td {
     font-size: 13px;
 
 }
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

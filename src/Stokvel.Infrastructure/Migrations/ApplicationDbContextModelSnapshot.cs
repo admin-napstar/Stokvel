@@ -193,6 +193,42 @@ namespace Stokvel.Infrastructure.Migrations
                     b.ToTable("Borrowers");
                 });
 
+            modelBuilder.Entity("Stokvel.Domain.Entities.Contribution", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("ContributionAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ContributionTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("OwnerName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Contributions");
+                });
+
             modelBuilder.Entity("Stokvel.Domain.Entities.Loan", b =>
                 {
                     b.Property<Guid>("Id")
@@ -272,6 +308,9 @@ namespace Stokvel.Infrastructure.Migrations
                     b.Property<DateTime?>("ApprovedAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("ContributionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
@@ -298,6 +337,8 @@ namespace Stokvel.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ContributionId");
 
                     b.HasIndex("LoanId", "OwnerId")
                         .IsUnique();
@@ -438,6 +479,10 @@ namespace Stokvel.Infrastructure.Migrations
 
             modelBuilder.Entity("Stokvel.Domain.Entities.OwnerPaymentApproval", b =>
                 {
+                    b.HasOne("Stokvel.Domain.Entities.Contribution", null)
+                        .WithMany("PaymentApprovals")
+                        .HasForeignKey("ContributionId");
+
                     b.HasOne("Stokvel.Domain.Entities.Loan", "Loan")
                         .WithMany("PaymentApprovals")
                         .HasForeignKey("LoanId")
@@ -450,6 +495,11 @@ namespace Stokvel.Infrastructure.Migrations
             modelBuilder.Entity("Stokvel.Domain.Entities.Borrower", b =>
                 {
                     b.Navigation("Loans");
+                });
+
+            modelBuilder.Entity("Stokvel.Domain.Entities.Contribution", b =>
+                {
+                    b.Navigation("PaymentApprovals");
                 });
 
             modelBuilder.Entity("Stokvel.Domain.Entities.Loan", b =>

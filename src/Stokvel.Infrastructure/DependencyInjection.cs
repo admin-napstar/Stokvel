@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Stokvel.Application.Abstractions;
+using Stokvel.Application.Contributions;
 using Stokvel.Infrastructure.Identity;
 using Stokvel.Infrastructure.Persistence;
 
@@ -33,6 +34,7 @@ public static class DependencyInjection
 
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IOwnerDirectory, OwnerDirectory>();
+        services.AddScoped<IContributionService, ContributionService>();
 
         return services;
     }
